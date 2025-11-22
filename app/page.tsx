@@ -91,15 +91,15 @@ export default function Home() {
             )}
           </AnimatePresence>
 
-          {/* Classification Categories */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-6 sm:mt-8 md:mt-12 w-full max-w-4xl px-2">
-            <div className="flex flex-col items-center gap-3 sm:gap-4 p-5 sm:p-6 md:p-8 bg-green-500/20 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-green-400/30 transition-all duration-300 hover:bg-green-500/30 hover:-translate-y-2">
+          {/* Classification Categories - CENTERED dengan flex */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 mt-6 sm:mt-8 md:mt-12 w-full max-w-2xl px-2">
+            <div className="w-full sm:w-auto sm:flex-1 max-w-[280px] flex flex-col items-center gap-3 sm:gap-4 p-5 sm:p-6 md:p-8 bg-green-500/20 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-green-400/30 transition-all duration-300 hover:bg-green-500/30 hover:-translate-y-2">
               <span className="text-4xl sm:text-5xl">🌿</span>
               <p className="text-white font-medium text-base sm:text-lg m-0">Healthy</p>
               <p className="text-white/70 text-xs sm:text-sm m-0 text-center">Terumbu karang sehat</p>
             </div>
 
-            <div className="flex flex-col items-center gap-3 sm:gap-4 p-5 sm:p-6 md:p-8 bg-yellow-500/20 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-yellow-400/30 transition-all duration-300 hover:bg-yellow-500/30 hover:-translate-y-2">
+            <div className="w-full sm:w-auto sm:flex-1 max-w-[280px] flex flex-col items-center gap-3 sm:gap-4 p-5 sm:p-6 md:p-8 bg-yellow-500/20 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-yellow-400/30 transition-all duration-300 hover:bg-yellow-500/30 hover:-translate-y-2">
               <span className="text-4xl sm:text-5xl">⚠️</span>
               <p className="text-white font-medium text-base sm:text-lg m-0">Bleached</p>
               <p className="text-white/70 text-xs sm:text-sm m-0 text-center">Mengalami pemutihan</p>
@@ -130,15 +130,16 @@ export default function Home() {
                 <p className="text-gray-700 leading-relaxed mb-6">
                   Sistem klasifikasi kesehatan terumbu karang berbasis deep learning menggunakan 
                   arsitektur Vision Transformer. Model ini dilatih untuk mendeteksi 2 kondisi 
-                  utama terumbu karang dari gambar. Sehingga dapat memberikan solusi dan membantu pelestarian ekosistem laut 
+                  utama terumbu karang dari gambar. Sehingga dapat memberikan solusi dan membantu pelestarian ekosistem laut.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                  <div className="p-4 bg-green-50 rounded-2xl text-center">
+                {/* Cards centered dengan flex */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                  <div className="w-full sm:w-auto sm:flex-1 max-w-[200px] p-4 bg-green-50 rounded-2xl text-center">
                     <div className="text-3xl mb-2">🌿</div>
                     <div className="font-bold text-green-700">Healthy</div>
                     <div className="text-xs text-gray-600">Kondisi optimal</div>
                   </div>
-                  <div className="p-4 bg-yellow-50 rounded-2xl text-center">
+                  <div className="w-full sm:w-auto sm:flex-1 max-w-[200px] p-4 bg-yellow-50 rounded-2xl text-center">
                     <div className="text-3xl mb-2">⚠️</div>
                     <div className="font-bold text-yellow-700">Bleached</div>
                     <div className="text-xs text-gray-600">Pemutihan karang</div>

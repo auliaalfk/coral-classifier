@@ -66,7 +66,6 @@ export default function Sidebar() {
                 <h2 className="text-lg font-bold text-[#001f3f] m-0">
                   Coral Classifier
                 </h2>
-                <p className="text-xs text-slate-500 m-0">ViT-Based Detection</p>
               </div>
             </Link>
           </div>
