@@ -12,12 +12,11 @@ interface AnalysisStats {
   total: number
   healthy: number
   bleached: number
-  dead: number
 }
 
 export default function Dashboard() {
   const [backendStatus, setBackendStatus] = useState<BackendStatus>({ status: 'loading' })
-  const [stats, setStats] = useState<AnalysisStats>({ total: 0, healthy: 0, bleached: 0, dead: 0 })
+  const [stats, setStats] = useState<AnalysisStats>({ total: 0, healthy: 0, bleached: 0 })
 
   useEffect(() => {
     checkBackendHealth()
@@ -43,16 +42,14 @@ export default function Dashboard() {
   }
 
   const loadStats = () => {
-    // Load from localStorage (history)
     const history = JSON.parse(localStorage.getItem('coral-analysis-history') || '[]')
-    const stats: AnalysisStats = { total: history.length, healthy: 0, bleached: 0, dead: 0 }
+    const newStats: AnalysisStats = { total: history.length, healthy: 0, bleached: 0 }
     history.forEach((item: any) => {
-      const label = item.prediction?.toLowerCase() || ''
-      if (label.includes('healthy')) stats.healthy++
-      else if (label.includes('bleached')) stats.bleached++
-      else if (label.includes('dead')) stats.dead++
+      const label = (item.prediction || '').toLowerCase()
+      if (label.includes('healthy')) newStats.healthy++
+      else if (label.includes('bleached')) newStats.bleached++
     })
-    setStats(stats)
+    setStats(newStats)
   }
 
   return (
@@ -105,8 +102,8 @@ export default function Dashboard() {
         </button>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      {/* Stats Cards - Hanya 3: Total, Healthy, Bleached */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div className="bg-white p-6 rounded-2xl shadow-lg">
           <div className="text-3xl mb-2">📊</div>
           <div className="text-3xl font-bold text-[#001f3f]">{stats.total}</div>
@@ -121,11 +118,6 @@ export default function Dashboard() {
           <div className="text-3xl mb-2">⚠️</div>
           <div className="text-3xl font-bold">{stats.bleached}</div>
           <div className="text-yellow-100">Bleached Coral</div>
-        </div>
-        <div className="bg-gradient-to-br from-red-500 to-red-600 p-6 rounded-2xl shadow-lg text-white">
-          <div className="text-3xl mb-2">💀</div>
-          <div className="text-3xl font-bold">{stats.dead}</div>
-          <div className="text-red-100">Dead Coral</div>
         </div>
       </div>
 
@@ -170,17 +162,33 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Info Card */}
+      {/* Info Card - Hanya 2 kategori */}
       <div className="bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-200 p-6 rounded-2xl">
         <h4 className="font-bold text-[#001f3f] mb-3 m-0 flex items-center gap-2">
           <span className="text-2xl">🪸</span> Tentang Klasifikasi
         </h4>
-        <p className="text-slate-600 text-sm m-0 leading-relaxed">
+        <p className="text-slate-600 text-sm m-0 leading-relaxed mb-4">
           Sistem ini menggunakan model Vision Transformer (ViT) untuk mengklasifikasikan 
-          kondisi kesehatan terumbu karang menjadi 3 kategori: <strong>Healthy</strong> (sehat), 
-          <strong> Bleached</strong> (pemutihan), dan <strong>Dead</strong> (mati). 
+          kondisi kesehatan terumbu karang menjadi 2 kategori. 
           Upload gambar terumbu karang untuk mendapatkan hasil klasifikasi instan.
         </p>
+        {/* Kategori Cards */}
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex-1 flex items-center gap-3 p-3 bg-green-100 rounded-xl">
+            <span className="text-2xl">🌿</span>
+            <div>
+              <div className="font-semibold text-green-700">Healthy</div>
+              <div className="text-xs text-green-600">Terumbu karang sehat</div>
+            </div>
+          </div>
+          <div className="flex-1 flex items-center gap-3 p-3 bg-yellow-100 rounded-xl">
+            <span className="text-2xl">⚠️</span>
+            <div>
+              <div className="font-semibold text-yellow-700">Bleached</div>
+              <div className="text-xs text-yellow-600">Mengalami pemutihan</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
