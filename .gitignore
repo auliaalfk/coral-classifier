@@ -39,3 +39,59 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ==========================================
+# PYTHON & BACKEND
+# ==========================================
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+backend/venv/
+backend/env/
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Model files (optional - uncomment if model too large for git)
+# models/*.h5
+# models/*.keras
+# models/*.weights.h5
+
+# Temporary upload files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Python logs
+*.log
+pip-log.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env.local
+.env.development
+.env.production

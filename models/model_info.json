@@ -1,0 +1,277 @@
+{
+  "model_name": "ViT Lite Coral Reef Classifier",
+  "model_type": "Vision Transformer (Lightweight)",
+  "framework": "TensorFlow/Keras",
+  "version": "1.0.0",
+  "created_at": "2025-11-15T20:40:00",
+  "description": "Binary classification model to detect coral reef health status (Bleached vs Healthy) using Vision Transformer architecture with lightweight design for efficient inference",
+  
+  "architecture": {
+    "model_family": "Vision Transformer",
+    "variant": "Lite (Custom)",
+    "patch_size": 16,
+    "projection_dim": 256,
+    "num_heads": 4,
+    "transformer_layers": 4,
+    "mlp_dim": 512,
+    "dropout_rate": 0.1,
+    "classifier_dropout": 0.3,
+    "input_shape": [224, 224, 3],
+    "num_classes": 2,
+    "activation": {
+      "transformer": "gelu",
+      "classifier": "relu",
+      "output": "softmax"
+    },
+    "total_parameters": "~3M",
+    "trainable_parameters": "~3M"
+  },
+  
+  "training": {
+    "completed_at": "2025-11-15T20:40:00",
+    "total_epochs": 30,
+    "epochs_trained": 30,
+    "batch_size": 16,
+    "initial_learning_rate": 0.0001,
+    "final_learning_rate": 0.000006,
+    "optimizer": "Adam",
+    "loss_function": "categorical_crossentropy",
+    "metrics": ["accuracy", "precision", "recall"],
+    
+    "callbacks": [
+      {
+        "name": "ModelCheckpoint",
+        "monitor": "val_accuracy",
+        "save_best_only": true
+      },
+      {
+        "name": "EarlyStopping",
+        "monitor": "val_loss",
+        "patience": 6,
+        "restore_best_weights": true
+      },
+      {
+        "name": "ReduceLROnPlateau",
+        "monitor": "val_loss",
+        "factor": 0.5,
+        "patience": 3,
+        "min_lr": 0.0000001
+      }
+    ],
+    
+    "data_augmentation": {
+      "rescale": "1/255",
+      "rotation_range": 20,
+      "zoom_range": 0.2,
+      "width_shift_range": 0.2,
+      "height_shift_range": 0.2,
+      "horizontal_flip": true,
+      "brightness_range": [0.8, 1.2]
+    },
+    
+    "final_epoch_metrics": {
+      "epoch": 29,
+      "train_accuracy": 0.9960,
+      "train_loss": 0.0122,
+      "train_precision": 0.9960,
+      "train_recall": 0.9960,
+      "val_accuracy": 0.9892,
+      "val_loss": 0.0413,
+      "val_precision": 0.9892,
+      "val_recall": 0.9892,
+      "learning_rate": 0.000006
+    },
+    
+    "best_epoch_metrics": {
+      "epoch": 27,
+      "train_accuracy": 0.9945,
+      "train_loss": 0.0180,
+      "train_precision": 0.9945,
+      "train_recall": 0.9945,
+      "val_accuracy": 0.9935,
+      "val_loss": 0.0344,
+      "val_precision": 0.9935,
+      "val_recall": 0.9935,
+      "note": "Best validation accuracy achieved at epoch 27"
+    }
+  },
+  
+  "performance": {
+    "train": {
+      "accuracy": 0.9960,
+      "loss": 0.0122,
+      "precision": 0.9960,
+      "recall": 0.9960,
+      "f1_score": 0.9960
+    },
+    "validation": {
+      "accuracy": 0.9892,
+      "loss": 0.0413,
+      "precision": 0.9892,
+      "recall": 0.9892,
+      "f1_score": 0.9892
+    },
+    "test": {
+      "accuracy": null,
+      "loss": null,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "note": "Update these values after running test evaluation"
+    },
+    "generalization_gap": {
+      "accuracy_gap": 0.0068,
+      "loss_gap": 0.0291,
+      "note": "Small gap indicates good generalization"
+    }
+  },
+  
+  "dataset": {
+    "name": "Coral Reef Health Dataset",
+    "source": "D:/Neuro Computing/Project/Coral Reef Images",
+    "split": {
+      "train": "train/",
+      "validation": "valid/",
+      "test": "test/"
+    },
+    "preprocessing": {
+      "resize": [224, 224],
+      "normalization": "rescale_0_1",
+      "augmentation": "enabled_for_training_only"
+    },
+    "note": "Update sample counts with actual numbers from your dataset"
+  },
+  
+  "classes": [
+    {
+      "id": 0,
+      "name": "Bleached",
+      "description": "Unhealthy coral that has lost its symbiotic algae (zooxanthellae), resulting in white or pale appearance",
+      "indicators": [
+        "Loss of color pigmentation",
+        "White or pale appearance",
+        "Reduced coral cover",
+        "Stress indicators"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Healthy",
+      "description": "Vibrant coral with good symbiotic relationship with zooxanthellae, showing natural colors",
+      "indicators": [
+        "Vibrant natural colors",
+        "Good coral coverage",
+        "Active polyps",
+        "Strong symbiotic relationship"
+      ]
+    }
+  ],
+  
+  "inference": {
+    "input_format": "RGB image",
+    "input_size": [224, 224],
+    "color_channels": 3,
+    "preprocessing_steps": [
+      "Resize image to 224x224 pixels",
+      "Convert to RGB if necessary",
+      "Normalize pixel values by dividing by 255.0 (range: 0-1)",
+      "Add batch dimension"
+    ],
+    "output_format": "Softmax probabilities for 2 classes",
+    "output_shape": [2],
+    "interpretation": {
+      "index_0": "Probability of Bleached coral",
+      "index_1": "Probability of Healthy coral"
+    },
+    "recommended_threshold": 0.5,
+    "confidence_levels": {
+      "high": "> 0.90",
+      "medium": "0.70 - 0.90",
+      "low": "< 0.70"
+    }
+  },
+  
+  "deployment": {
+    "supported_platforms": [
+      "TensorFlow",
+      "TensorFlow Serving",
+      "TensorFlow Lite",
+      "ONNX (with conversion)"
+    ],
+    "model_format": "Keras SavedModel",
+    "model_size_mb": 30,
+    "estimated_inference_time": {
+      "cpu_intel_i7": "~150ms",
+      "gpu_nvidia_rtx": "~20ms",
+      "note": "Times may vary based on hardware"
+    },
+    "memory_requirements": {
+      "loading": "~100MB",
+      "inference": "~50MB"
+    },
+    "recommended_hardware": {
+      "minimum": "CPU with 4GB RAM",
+      "optimal": "GPU with 8GB VRAM"
+    }
+  },
+  
+  "usage_example": {
+    "python": "import tensorflow as tf\nimport numpy as np\nfrom PIL import Image\n\n# Load model\nmodel = tf.keras.models.load_model('models/coral_keras')\n\n# Load and preprocess image\nimg = Image.open('coral_image.jpg').resize((224, 224))\nimg_array = np.array(img) / 255.0\nimg_array = np.expand_dims(img_array, axis=0)\n\n# Predict\nprediction = model.predict(img_array)\nclass_idx = np.argmax(prediction[0])\nconfidence = prediction[0][class_idx]\n\nclass_names = {0: 'Bleached', 1: 'Healthy'}\nprint(f'Prediction: {class_names[class_idx]} ({confidence:.2%})')",
+    
+    "curl": "curl -X POST http://localhost:5000/predict \\\n  -F 'file=@coral_image.jpg' \\\n  -H 'Content-Type: multipart/form-data'"
+  },
+  
+  "model_improvements": {
+    "strengths": [
+      "High accuracy (99.6% train, 98.9% validation)",
+      "Small generalization gap (0.68%)",
+      "Efficient architecture (~3M parameters)",
+      "Good balance between precision and recall",
+      "Stable training with learning rate scheduling"
+    ],
+    "potential_enhancements": [
+      "Test on more diverse coral species",
+      "Add intermediate health states (partial bleaching)",
+      "Implement attention visualization",
+      "Add explainability features (Grad-CAM)",
+      "Fine-tune on region-specific data"
+    ]
+  },
+  
+  "version_history": [
+    {
+      "version": "1.0.0",
+      "date": "2025-11-15",
+      "changes": [
+        "Initial release",
+        "ViT Lite architecture implementation",
+        "Binary classification: Bleached vs Healthy",
+        "Achieved 98.9% validation accuracy"
+      ]
+    }
+  ],
+  
+  "citations_and_references": {
+    "vision_transformer": "Dosovitskiy et al., 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale', ICLR 2021",
+    "coral_bleaching": "Hughes et al., 'Global warming and recurrent mass bleaching of corals', Nature 2017"
+  },
+  
+  "metadata": {
+    "license": "MIT",
+    "author": "Aulia - Neuro Computing Project",
+    "institution": "University Project - Semester 5",
+    "contact": "your.email@example.com",
+    "repository": null,
+    "last_updated": "2025-11-15T20:40:00",
+    "model_hash": null,
+    "tags": [
+      "computer-vision",
+      "vision-transformer",
+      "coral-reef",
+      "marine-biology",
+      "environmental-monitoring",
+      "binary-classification",
+      "deep-learning"
+    ]
+  }
+}

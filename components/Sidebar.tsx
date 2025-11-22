@@ -8,21 +8,19 @@ const menuItems = [
     name: 'Dashboard',
     href: '/dashboard',
     icon: '🏠',
+    desc: 'Overview & Status'
   },
   {
-    name: 'Upload Gambar',
+    name: 'Klasifikasi',
     href: '/dashboard/upload',
-    icon: '📤',
+    icon: '🔬',
+    desc: 'Upload & Analisis'
   },
   {
-    name: 'Hasil Analisis',
+    name: 'Riwayat',
     href: '/dashboard/analysis',
-    icon: '📊',
-  },
-  {
-    name: 'Data',
-    href: '/dashboard/data',
     icon: '📋',
+    desc: 'Hasil Sebelumnya'
   },
 ]
 
@@ -52,7 +50,7 @@ export default function Sidebar() {
       <aside
         className={`
           fixed lg:sticky top-0 left-0 h-screen
-          w-64 bg-white shadow-xl
+          w-72 bg-white shadow-xl
           transform transition-transform duration-300 ease-in-out z-40
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
@@ -60,16 +58,24 @@ export default function Sidebar() {
         <div className="flex flex-col h-full">
           {/* Logo/Header */}
           <div className="p-6 border-b border-slate-200">
-            <Link href="/" className="no-underline">
-              <h2 className="text-xl font-bold text-[#001f3f] m-0">
-                Neural Ocean
-              </h2>
-              <p className="text-xs text-slate-500 mt-1 m-0">Detection Research</p>
+            <Link href="/" className="no-underline flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center text-white text-xl">
+                🪸
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-[#001f3f] m-0">
+                  Coral Classifier
+                </h2>
+                <p className="text-xs text-slate-500 m-0">ViT-Based Detection</p>
+              </div>
             </Link>
           </div>
 
           {/* Navigation */}
           <nav className="flex-1 p-4 overflow-y-auto">
+            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-4">
+              Menu
+            </div>
             <ul className="space-y-2 list-none p-0 m-0">
               {menuItems.map((item) => {
                 const isActive = pathname === item.href
@@ -83,19 +89,41 @@ export default function Sidebar() {
                         transition-all duration-200 no-underline
                         ${
                           isActive
-                            ? 'bg-[#001f3f] text-white shadow-md'
+                            ? 'bg-gradient-to-r from-[#001f3f] to-[#003366] text-white shadow-lg'
                             : 'text-slate-700 hover:bg-slate-100'
                         }
                       `}
                     >
                       <span className="text-2xl">{item.icon}</span>
-                      <span className="font-medium">{item.name}</span>
+                      <div>
+                        <div className="font-medium">{item.name}</div>
+                        <div className={`text-xs ${isActive ? 'text-slate-300' : 'text-slate-400'}`}>
+                          {item.desc}
+                        </div>
+                      </div>
                     </Link>
                   </li>
                 )
               })}
             </ul>
           </nav>
+
+          {/* Model Info */}
+          <div className="p-4 border-t border-slate-200">
+            <div className="p-4 bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl">
+              <div className="text-xs font-semibold text-slate-500 mb-2">MODEL INFO</div>
+              <div className="text-sm text-slate-700 font-medium">Vision Transformer</div>
+              <div className="text-xs text-slate-500 mb-2">Coral Reef Classifier</div>
+              <div className="flex gap-2 flex-wrap">
+                <span className="px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium flex items-center gap-1">
+                  🌿 Healthy
+                </span>
+                <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium flex items-center gap-1">
+                  ⚠️ Bleached
+                </span>
+              </div>
+            </div>
+          </div>
 
           {/* Footer */}
           <div className="p-4 border-t border-slate-200">
